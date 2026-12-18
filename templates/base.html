@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalentAI</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><a class="brand" href="/">TalentAI</a>
+{% if session.uid %}<nav><span>{{ session.username }} ({{ 'HR admin' if session.role=='admin' else 'user' }})</span>
+{% if session.role=='admin' %}<a href="{{ url_for('export_csv') }}">Export CSV</a>{% endif %}
+<a href="{{ url_for('logout') }}">Sign out</a></nav>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>

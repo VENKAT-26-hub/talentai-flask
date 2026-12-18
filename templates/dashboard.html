@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<section class="top"><div><h1>{{ 'Candidate pipeline' if session.role=='admin' else 'Your resumes' }}</h1>
+<p>{{ stats.count }} candidates, average score {{ stats.avg }}</p></div>
+<form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="drop">
+<input type="file" name="resume" accept=".pdf,.docx,.txt" required><button>Score resume</button></form></section>
+{% if rows %}<div class="scroll"><table><thead><tr><th>Candidate</th><th>Contact</th><th>Skills</th>
+<th>Impact</th><th>Brevity</th><th>Style</th><th>Soft</th><th>Overall</th>{% if session.role=='admin' %}<th>By</th>{% endif %}<th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.name }}</b><br><small>{{ r.filename }}</small></td>
+<td>{{ r.email }}<br><small>{{ r.phone }}</small></td>
+<td>{% for s in json.loads(r.skills) %}<span class="tag">{{ s }}</span>{% endfor %}</td>
+<td>{{ r.impact }}</td><td>{{ r.brevity }}</td><td>{{ r.style }}</td><td>{{ r.soft_skills }}</td>
+<td><div class="bar"><i style="width:{{ r.overall }}%"></i></div><b>{{ r.overall }}</b></td>
+{% if session.role=='admin' %}<td>{{ r.username }}</td>{% endif %}
+<td><form method="post" action="{{ url_for('delete', cid=r.id) }}"><button class="ghost">Delete</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">No resumes yet. Upload a PDF, DOCX or TXT file to see extracted details and scores.</p>{% endif %}
+{% if acts %}<h2>Recent activity</h2><ul class="log">{% for a in acts %}<li>{{ a.created }}: {{ a.username }} - {{ a.event }} {{ a.detail }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

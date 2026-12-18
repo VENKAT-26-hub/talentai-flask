@@ -1,0 +1,11 @@
+[Unit]
+Description=TalentAI Gunicorn
+After=network.target
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/talentai
+Environment=SECRET_KEY=replace-with-long-random-string
+ExecStart=/opt/talentai/venv/bin/gunicorn -c deploy/gunicorn.conf.py app:app
+Restart=always
+[Install]
+WantedBy=multi-user.target
